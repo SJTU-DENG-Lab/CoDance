@@ -79,25 +79,19 @@ codance score outputs/physics_iq_verified/codance-phy --workers 2
 
 ## Results
 
-The paper evaluates physical motion, robot video generation and closed-loop planning. The WorldArena controller uses features from a frozen video model. [Benchmark tables and video comparisons](https://alexhu-1215.github.io/CoDance-Page/#results)
+We compare the pretrained Cosmos3-Nano model, its checkpoint after supervised fine-tuning (SFT), and CoDance after joint reinforcement learning of the reasoner and generator. [Full benchmark tables](https://alexhu-1215.github.io/CoDance-Page/#results)
 
-| Benchmark | Measure | Cosmos3-Nano | CoDance |
-| --- | --- | ---: | ---: |
-| Physics-IQ Verified | IQ-Score | 34.8 | **48.3** |
-| RBench | Mean score across nine categories | 58.7 | **67.9** |
-| WorldArena | Mean success on two planning tasks | 14.0% | **41.5%** |
+| Benchmark | Measure | Cosmos3-Nano | After SFT | CoDance |
+| --- | --- | ---: | ---: | ---: |
+| Physics-IQ Verified | IQ-Score | 34.8 | 37.6 | **48.3** |
+| RBench | Nine-category mean | 58.7 | 61.5 | **67.9** |
+| WorldArena | Mean success on two tasks | 14.0% | 22.5% | **41.5%** |
 
-### Reproducing CoDance-phy at seed 0
+On **Physics-IQ Verified**, CoDance leads all three measures of motion overlap with the filmed reference. Its IQ-Score is 7.7 points above PhiZero’s 40.6, the next-highest score in the paper. A vision-language judge used only for evaluation gives CoDance 61.4 out of 100 and Cosmos3-Nano 31.7.
 
-The released weights score **48.33** on Physics-IQ Verified with newly generated prompts and videos. Each row uses the official evaluator on 66 scenes, three views per scene, at seed 0. The leaderboard reports the mean and standard deviation over four runs. [Evaluation protocol](https://github.com/google-deepmind/physics-IQ-benchmark#physics-iq-verified-workflow)
+On **RBench**, CoDance leads all five task categories. Seedance 2.0 leads the four robot embodiment categories and scores 66.3 overall. CoDance’s largest gain over Cosmos3-Nano is in manipulation, from 48.5 to 67.2. In one generated sequence, the light goes out as the robot presses the lamp switch. [Figure 5 in the paper](https://arxiv.org/html/2611.36916v1#S4.F5)
 
-| CoDance-phy video source | Verified IQ-Score ↑ |
-| --- | ---: |
-| New prompts and videos from the released weights | **48.33** |
-| New videos generated with the archived prompts | 47.97 |
-| Archived experiment videos, scored again | 48.16 |
-
-The inference guide includes the per-view prompts, generation settings and replay command. [Replay the archived prompts](docs/inference.md#replay-the-archived-prompts)
+In **WorldArena**, a controller trained for each task maps frozen video-model features to robot actions. Across 100 trials per task, switching from Cosmos3-Nano to CoDance features raises success from 15% to 34% on `adjust_bottle` and from 13% to 49% on `click_bell`.
 
 ## Citation
 
