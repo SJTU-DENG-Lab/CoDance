@@ -27,10 +27,10 @@ GIT_LFS_SKIP_SMUDGE=1 git -C data/physics-iq-benchmark checkout -q --detach FETC
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install -c constraints.txt '.[gpu]' ./data/physics-iq-benchmark
+python -m pip install '.[gpu,physics-iq]' ./data/physics-iq-benchmark
 ```
 
-CoDance loads the Cosmos modules directly from `third_party/cosmos-framework`. The Python package supplies the inference profile and rewrite prompt. Dataset, model and output paths resolve from the directory where you run the commands.
+The `physics-iq` extra pins the package versions used for the Physics-IQ Verified run. CoDance loads the Cosmos modules directly from `third_party/cosmos-framework`. The Python package supplies the inference profile and rewrite prompt. Dataset, model and output paths resolve from the directory where you run the commands.
 
 ## Download Physics-IQ Verified
 
