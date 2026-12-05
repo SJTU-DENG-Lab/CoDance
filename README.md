@@ -15,10 +15,26 @@
 </p>
 
 <p align="center">
-  <a href="https://arxiv.org/abs/2611.36916"><img src="docs/assets/badges/paper.svg" alt="Paper"></a>
-  <a href="https://huggingface.co/collections/SJTU-DENG-Lab/codance"><img src="docs/assets/badges/model.svg" alt="Model"></a>
-  <a href="https://github.com/AlexHu-1215/CoDance"><img src="docs/assets/badges/code.svg" alt="Code"></a>
-  <a href="https://alexhu-1215.github.io/CoDance-Page/"><img src="docs/assets/badges/page.svg" alt="Page"></a>
+  <a href="https://arxiv.org/abs/2611.36916"><picture>
+    <source media="(max-width: 365px)" srcset="docs/assets/badges/paper.svg" width="112" height="46">
+    <source media="(max-width: 600px)" srcset="docs/assets/badges/paper.svg" width="80" height="33">
+    <img src="docs/assets/badges/paper.svg" width="92" height="38" alt="Paper">
+  </picture></a>
+  <a href="https://huggingface.co/collections/SJTU-DENG-Lab/codance"><picture>
+    <source media="(max-width: 365px)" srcset="docs/assets/badges/model.svg" width="112" height="46">
+    <source media="(max-width: 600px)" srcset="docs/assets/badges/model.svg" width="80" height="33">
+    <img src="docs/assets/badges/model.svg" width="92" height="38" alt="Model">
+  </picture></a>
+  <a href="https://github.com/AlexHu-1215/CoDance"><picture>
+    <source media="(max-width: 365px)" srcset="docs/assets/badges/code.svg" width="112" height="46">
+    <source media="(max-width: 600px)" srcset="docs/assets/badges/code.svg" width="80" height="33">
+    <img src="docs/assets/badges/code.svg" width="92" height="38" alt="Code">
+  </picture></a>
+  <a href="https://alexhu-1215.github.io/CoDance-Page/"><picture>
+    <source media="(max-width: 365px)" srcset="docs/assets/badges/page.svg" width="112" height="46">
+    <source media="(max-width: 600px)" srcset="docs/assets/badges/page.svg" width="80" height="33">
+    <img src="docs/assets/badges/page.svg" width="92" height="38" alt="Page">
+  </picture></a>
 </p>
 
 CoDance trains a vision-language reasoner and a video generator together using feedback from filmed motion. Given an image and an instruction, the reasoner describes what happens next and the generator renders it.
