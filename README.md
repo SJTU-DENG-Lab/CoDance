@@ -86,30 +86,24 @@ codance score outputs/physics_iq_verified/codance-phy --workers 2
 
 We compare the pretrained Cosmos3-Nano model, its checkpoint after supervised fine-tuning (SFT), and CoDance after joint reinforcement learning of the reasoner and generator. [Full benchmark tables](https://alexhu-1215.github.io/CoDance-Page/#results)
 
-| Benchmark | Measure | Cosmos3-Nano | After SFT | CoDance |
-| --- | --- | ---: | ---: | ---: |
-| Physics-IQ Verified | IQ-Score | 34.8 | 37.6 | **48.3** |
-| RBench | Nine-category mean | 58.7 | 61.5 | **67.9** |
-| WorldArena | Mean success on two tasks | 14.0% | 22.5% | **41.5%** |
-
 ### Physics-IQ Verified
 
 CoDance leads all three measures of motion overlap with the filmed reference. Its IQ-Score is 7.7 points above PhiZero’s 40.6, the next-highest score in the paper. A vision-language judge used only for evaluation gives CoDance 61.4 out of 100 and Cosmos3-Nano 31.7.
 
-| Model | IQ-Score | S-IoU | ST-IoU | W-S-IoU | MSE score | Held-out judge |
+| Model | S-IoU | ST-IoU | W-S-IoU | MSE score | Held-out judge | IQ-Score |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **CoDance** | **48.3** | **60.2** | **50.0** | **48.3** | 34.5 | **61.4** |
-| PhiZero | 40.6 | 57.4 | 36.3 | 26.8 | **41.7** | 33.9 |
-| Cosmos3-Super I2V | 39.5 | 46.4 | 49.3 | 34.7 | 27.8 | 36.4 |
-| Seedance 2.0 | 39.1 | 57.3 | 33.0 | 41.6 | 24.6 | 41.9 |
-| Cosmos3-Nano + SFT | 37.6 | 44.3 | 38.0 | 32.5 | 35.6 | 42.3 |
-| MiniMax-H3 Max | 36.2 | 54.9 | 38.2 | 24.5 | 27.2 | — |
-| Cosmos3-Nano | 34.8 | 45.2 | 26.5 | 31.3 | 36.3 | 31.7 |
-| Grok-Imagine-Video | 34.8 | 52.7 | 21.4 | 35.7 | 29.6 | — |
-| Magi-1 24B + GeoPhys | 33.7 | — | — | — | — | — |
-| HunyuanVideo 1.5 | 33.4 | 47.1 | 26.9 | 29.7 | 30.0 | 26.7 |
-| Wan2.2-I2V-A14B | 32.2 | 51.1 | 20.5 | 28.5 | 28.9 | 33.2 |
-| Sora 2 | 26.5 | 37.3 | 27.0 | 26.9 | 14.8 | — |
+| **CoDance** | **60.2** | **50.0** | **48.3** | 34.5 | **61.4** | **48.3** |
+| PhiZero | 57.4 | 36.3 | 26.8 | **41.7** | 33.9 | 40.6 |
+| Cosmos3-Super I2V | 46.4 | 49.3 | 34.7 | 27.8 | 36.4 | 39.5 |
+| Seedance 2.0 | 57.3 | 33.0 | 41.6 | 24.6 | 41.9 | 39.1 |
+| Cosmos3-Nano + SFT | 44.3 | 38.0 | 32.5 | 35.6 | 42.3 | 37.6 |
+| MiniMax-H3 Max | 54.9 | 38.2 | 24.5 | 27.2 | — | 36.2 |
+| Cosmos3-Nano | 45.2 | 26.5 | 31.3 | 36.3 | 31.7 | 34.8 |
+| Grok-Imagine-Video | 52.7 | 21.4 | 35.7 | 29.6 | — | 34.8 |
+| Magi-1 24B + GeoPhys | — | — | — | — | — | 33.7 |
+| HunyuanVideo 1.5 | 47.1 | 26.9 | 29.7 | 30.0 | 26.7 | 33.4 |
+| Wan2.2-I2V-A14B | 51.1 | 20.5 | 28.5 | 28.9 | 33.2 | 32.2 |
+| Sora 2 | 37.3 | 27.0 | 26.9 | 14.8 | — | 26.5 |
 
 S-IoU measures spatial motion overlap, ST-IoU includes timing, and W-S-IoU weights regions by motion frequency. Higher is better in every metric, including the reverse-normalized mean squared error (MSE) score. A dash marks an unreported value. [Paper, Table 1](https://arxiv.org/html/2611.36916v1#S4.T1)
 
@@ -117,18 +111,13 @@ S-IoU measures spatial motion overlap, ST-IoU includes timing, and W-S-IoU weigh
 
 CoDance leads all five task categories. Seedance 2.0 leads the four robot embodiment categories and scores 66.3 overall. CoDance’s largest gain over Cosmos3-Nano is in manipulation, from 48.5 to 67.2. In one generated sequence, the light goes out as the robot presses the lamp switch. [Figure 5 in the paper](https://arxiv.org/html/2611.36916v1#S4.F5)
 
-| Category | CoDance | Seedance 2.0 | PF-Cosmos | Cosmos3-Nano + SFT | Cosmos3-Nano |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Manipulation | **67.2** | 63.4 | 58.9 | 62.7 | 48.5 |
-| Spatial | **72.6** | 59.0 | 69.7 | 53.6 | 57.1 |
-| Multi-entity | **56.2** | 54.7 | 51.3 | 43.0 | 45.0 |
-| Long-horizon | **67.7** | 66.5 | 60.8 | 56.6 | 57.9 |
-| Reasoning | **56.7** | 54.5 | 53.0 | 47.5 | 45.3 |
-| Single-arm | 70.0 | **72.8** | 69.3 | 71.8 | 64.5 |
-| Dual-arm | 71.8 | **73.4** | 70.0 | 71.5 | 65.8 |
-| Quadruped | 76.6 | **78.2** | 72.2 | 74.2 | 75.0 |
-| Humanoid | 72.3 | **73.8** | 69.0 | 72.2 | 69.2 |
-| Nine-category mean | **67.9** | 66.3 | 63.8 | 61.5 | 58.7 |
+| Model | Manip. | Spatial | Multi-entity | Long-horizon | Reasoning | Single-arm | Dual-arm | Quadruped | Humanoid | Mean |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **CoDance** | **67.2** | **72.6** | **56.2** | **67.7** | **56.7** | 70.0 | 71.8 | 76.6 | 72.3 | **67.9** |
+| Seedance 2.0 | 63.4 | 59.0 | 54.7 | 66.5 | 54.5 | **72.8** | **73.4** | **78.2** | **73.8** | 66.3 |
+| PF-Cosmos | 58.9 | 69.7 | 51.3 | 60.8 | 53.0 | 69.3 | 70.0 | 72.2 | 69.0 | 63.8 |
+| Cosmos3-Nano + SFT | 62.7 | 53.6 | 43.0 | 56.6 | 47.5 | 71.8 | 71.5 | 74.2 | 72.2 | 61.5 |
+| Cosmos3-Nano | 48.5 | 57.1 | 45.0 | 57.9 | 45.3 | 64.5 | 65.8 | 75.0 | 69.2 | 58.7 |
 
 The mean weights all five task categories and all four robot embodiments equally. Seedance 2.0 and PF-Cosmos have the highest overall scores among the external baselines. [All models in Table 2](https://arxiv.org/html/2611.36916v1#S4.T2)
 
