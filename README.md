@@ -40,6 +40,11 @@
 CoDance trains a vision-language reasoner and a video generator together using feedback from filmed motion. Given an image and an instruction, the reasoner describes what happens next and the generator renders it.
 
 <p align="center">
+  <a href="docs/assets/teaser.webp"><img src="docs/assets/teaser.webp" width="1024" alt="CoDance video frames show robots cooking, handling flowers and walking, alongside falling dominoes. Three bar charts compare CoDance with other models."></a><br>
+  <em>Figure 1. CoDance generations and benchmark results on Physics-IQ Verified, RBench and WorldArena.</em>
+</p>
+
+<p align="center">
   <a href="docs/assets/rbench.mp4">
     <picture>
       <source media="(max-width: 700px) and (prefers-reduced-motion: reduce)" srcset="docs/assets/rbench-reel-still.webp">
@@ -87,11 +92,60 @@ We compare the pretrained Cosmos3-Nano model, its checkpoint after supervised fi
 | RBench | Nine-category mean | 58.7 | 61.5 | **67.9** |
 | WorldArena | Mean success on two tasks | 14.0% | 22.5% | **41.5%** |
 
-On **Physics-IQ Verified**, CoDance leads all three measures of motion overlap with the filmed reference. Its IQ-Score is 7.7 points above PhiZero’s 40.6, the next-highest score in the paper. A vision-language judge used only for evaluation gives CoDance 61.4 out of 100 and Cosmos3-Nano 31.7.
+### Physics-IQ Verified
 
-On **RBench**, CoDance leads all five task categories. Seedance 2.0 leads the four robot embodiment categories and scores 66.3 overall. CoDance’s largest gain over Cosmos3-Nano is in manipulation, from 48.5 to 67.2. In one generated sequence, the light goes out as the robot presses the lamp switch. [Figure 5 in the paper](https://arxiv.org/html/2611.36916v1#S4.F5)
+CoDance leads all three measures of motion overlap with the filmed reference. Its IQ-Score is 7.7 points above PhiZero’s 40.6, the next-highest score in the paper. A vision-language judge used only for evaluation gives CoDance 61.4 out of 100 and Cosmos3-Nano 31.7.
 
-In **WorldArena**, a controller trained for each task maps frozen video-model features to robot actions. Across 100 trials per task, switching from Cosmos3-Nano to CoDance features raises success from 15% to 34% on `adjust_bottle` and from 13% to 49% on `click_bell`.
+| Model | IQ-Score | S-IoU | ST-IoU | W-S-IoU | MSE score | Held-out judge |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **CoDance** | **48.3** | **60.2** | **50.0** | **48.3** | 34.5 | **61.4** |
+| PhiZero | 40.6 | 57.4 | 36.3 | 26.8 | **41.7** | 33.9 |
+| Cosmos3-Super I2V | 39.5 | 46.4 | 49.3 | 34.7 | 27.8 | 36.4 |
+| Seedance 2.0 | 39.1 | 57.3 | 33.0 | 41.6 | 24.6 | 41.9 |
+| Cosmos3-Nano + SFT | 37.6 | 44.3 | 38.0 | 32.5 | 35.6 | 42.3 |
+| MiniMax-H3 Max | 36.2 | 54.9 | 38.2 | 24.5 | 27.2 | — |
+| Cosmos3-Nano | 34.8 | 45.2 | 26.5 | 31.3 | 36.3 | 31.7 |
+| Grok-Imagine-Video | 34.8 | 52.7 | 21.4 | 35.7 | 29.6 | — |
+| Magi-1 24B + GeoPhys | 33.7 | — | — | — | — | — |
+| HunyuanVideo 1.5 | 33.4 | 47.1 | 26.9 | 29.7 | 30.0 | 26.7 |
+| Wan2.2-I2V-A14B | 32.2 | 51.1 | 20.5 | 28.5 | 28.9 | 33.2 |
+| Sora 2 | 26.5 | 37.3 | 27.0 | 26.9 | 14.8 | — |
+
+S-IoU measures spatial motion overlap, ST-IoU includes timing, and W-S-IoU weights regions by motion frequency. Higher is better in every metric, including the reverse-normalized mean squared error (MSE) score. A dash marks an unreported value. [Paper, Table 1](https://arxiv.org/html/2611.36916v1#S4.T1)
+
+### RBench
+
+CoDance leads all five task categories. Seedance 2.0 leads the four robot embodiment categories and scores 66.3 overall. CoDance’s largest gain over Cosmos3-Nano is in manipulation, from 48.5 to 67.2. In one generated sequence, the light goes out as the robot presses the lamp switch. [Figure 5 in the paper](https://arxiv.org/html/2611.36916v1#S4.F5)
+
+| Category | CoDance | Seedance 2.0 | PF-Cosmos | Cosmos3-Nano + SFT | Cosmos3-Nano |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Manipulation | **67.2** | 63.4 | 58.9 | 62.7 | 48.5 |
+| Spatial | **72.6** | 59.0 | 69.7 | 53.6 | 57.1 |
+| Multi-entity | **56.2** | 54.7 | 51.3 | 43.0 | 45.0 |
+| Long-horizon | **67.7** | 66.5 | 60.8 | 56.6 | 57.9 |
+| Reasoning | **56.7** | 54.5 | 53.0 | 47.5 | 45.3 |
+| Single-arm | 70.0 | **72.8** | 69.3 | 71.8 | 64.5 |
+| Dual-arm | 71.8 | **73.4** | 70.0 | 71.5 | 65.8 |
+| Quadruped | 76.6 | **78.2** | 72.2 | 74.2 | 75.0 |
+| Humanoid | 72.3 | **73.8** | 69.0 | 72.2 | 69.2 |
+| Nine-category mean | **67.9** | 66.3 | 63.8 | 61.5 | 58.7 |
+
+The mean weights all five task categories and all four robot embodiments equally. Seedance 2.0 and PF-Cosmos have the highest overall scores among the external baselines. [All models in Table 2](https://arxiv.org/html/2611.36916v1#S4.T2)
+
+### WorldArena
+
+A controller trained for each task maps frozen video-model features to robot actions. Across 100 trials per task, switching from Cosmos3-Nano to CoDance features raises success from 15% to 34% on `adjust_bottle` and from 13% to 49% on `click_bell`. [Paper, Table 3](https://arxiv.org/html/2611.36916v1#S4.T3.fig1)
+
+| Model | Adjust bottle | Click bell | Mean success |
+| --- | ---: | ---: | ---: |
+| **CoDance** | **34.0%** | **49.0%** | **41.5%** |
+| PhysisForcing | 22.0% | 26.0% | 24.0% |
+| Cosmos3-Nano + SFT | 21.0% | 24.0% | 22.5% |
+| WoW | 20.0% | 21.0% | 20.5% |
+| TesserAct | 1.0% | 35.0% | 18.0% |
+| Wan2.2-TI2V-5B | 12.0% | 20.0% | 16.0% |
+| Cosmos3-Nano | 15.0% | 13.0% | 14.0% |
+| RoboMaster | 8.0% | 20.0% | 14.0% |
 
 ## Citation
 
