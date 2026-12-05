@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="92" height="38" viewBox="0 0 92 38" role="img" aria-labelledby="title">
   <title id="title">Page</title>
   <defs>
-    <linearGradient id="surface" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop stop-color="#573895"/>
-      <stop offset="1" stop-color="#8052AC"/>
+    <linearGradient id="surface" gradientUnits="userSpaceOnUse" x1="8" y1="4" x2="84" y2="34">
+      <stop stop-color="#7C3AED"/>
+      <stop offset="1" stop-color="#DB2777"/>
     </linearGradient>
   </defs>
-  <rect x="0.5" y="0.5" width="91" height="37" rx="18.5" fill="url(#surface)" stroke="#9173B5"/>
+  <rect x="0.5" y="0.5" width="91" height="37" rx="18.5" fill="url(#surface)" stroke="#AB56B7"/>
   <svg x="14" y="9" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="12" cy="12" r="10"/>
     <ellipse cx="12" cy="12" rx="4.35" ry="10"/>
