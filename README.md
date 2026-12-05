@@ -150,6 +150,12 @@ A controller trained for each task maps frozen video-model features to robot act
 }
 ```
 
+## Acknowledgements
+
+We thank the NVIDIA Cosmos team for the Cosmos3-Nano base model and Cosmos Framework, and the vLLM and vLLM-Omni contributors for the inference software we use to generate videos. [Cosmos3-Nano](https://huggingface.co/nvidia/Cosmos3-Nano) · [vLLM](https://github.com/vllm-project/vllm) · [vLLM-Omni](https://github.com/vllm-project/vllm-omni)
+
+We thank the Physics-IQ authors for the filmed experiments and evaluator, and Anates Labs for the Verified dataset. RBench provides the images and instructions for our robot video examples. WorldArena provides the closed-loop planning tasks. [Physics-IQ](https://github.com/google-deepmind/physics-IQ-benchmark) · [Physics-IQ Verified](https://huggingface.co/datasets/Anates-Labs-Research/Physics-IQ-Verified) · [RBench](https://huggingface.co/datasets/DAGroup-PKU/RBench) · [WorldArena](https://github.com/tsinghua-fib-lab/WorldArena)
+
 ## License
 
-The CoDance source code is available under Apache-2.0. The model weights, benchmark data and external software carry their publishers’ terms. [License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+The CoDance source code is released under Apache-2.0. The CoDance-phy and CoDance-robo model weights are released under OpenMDW-1.1. [Source license](LICENSE) · [Model licenses and third-party notices](THIRD_PARTY_NOTICES.md)

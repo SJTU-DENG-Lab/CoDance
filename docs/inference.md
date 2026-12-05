@@ -99,4 +99,4 @@ codance score outputs/physics_iq_verified/codance-phy-replay --workers 2
 
 ## Verification
 
-For the release verification, we downloaded the public CoDance-phy weights and ran the default profile on eight NVIDIA L20D GPUs in a fresh Python 3.12 environment. All 198 prompt records and all 198 encoded H.264 video streams matched the run with the original merged checkpoint on the same host. The replay and archived-video scores come from earlier evaluations of those video sets with the same official scorer. [Release results](../README.md#results)
+For the release verification, we downloaded the public CoDance-phy weights and ran the default profile on eight NVIDIA L20D GPUs in a fresh Python 3.12 environment. All 198 prompt records and all 198 encoded H.264 video streams matched the run with the original merged checkpoint on the same host.
