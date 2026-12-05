@@ -50,7 +50,7 @@ CoDance trains a vision-language reasoner and a video generator together using f
   </a>
 </p>
 
-**Embodied video generation on RBench.** A humanoid runs through a stream alongside a dog, a robot turns mid-dance, and a guest takes a key card from a robot’s hand. [Watch all three clips in 720p](docs/assets/rbench.mp4)
+**Embodied video generation on RBench.** A humanoid runs through a stream alongside a dog, a robot turns mid-dance, and a guest takes a key card from a robot’s hand.
 
 ## Method
 
