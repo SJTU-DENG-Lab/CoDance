@@ -158,4 +158,4 @@ We thank the Physics-IQ authors for the filmed experiments and evaluator, and An
 
 ## License
 
-The CoDance source code is released under Apache-2.0. The CoDance-phy and CoDance-robo model weights are released under OpenMDW-1.1. [Source license](LICENSE) · [Model licenses and third-party notices](THIRD_PARTY_NOTICES.md)
+The CoDance source code is released under Apache-2.0. [Source license](LICENSE) · [Model licenses and third-party notices](THIRD_PARTY_NOTICES.md)
