@@ -1,0 +1,34 @@
+# Data, weights and outputs are relative to the working directory.
+run:
+  name: codance-phy
+  output_root: outputs/physics_iq_verified
+  seeds: [0]
+
+model:
+  cosmos: weights/CoDance-phy
+  checkpoint: null
+  generator_checkpoint: null
+  reasoner_adapter: null
+  reasoner_prompt: package://prompts/physics_iq_rewrite.txt
+
+benchmark:
+  root: data/physics-IQ-benchmark-verified
+  descriptions: data/physics-iq-benchmark/descriptions/best_practice/descriptions_base.csv
+
+generation:
+  height: 720
+  width: 1280
+  frames: 121
+  fps: 24
+  steps: 35
+  guidance_scale: 6.0
+  flow_shift: 10.0
+  max_text_tokens: 4096
+
+runtime:
+  gpus: null                    # Use all visible GPUs.
+  batch_size: 1
+  attention_backend: TORCH_SDPA
+  reasoner_attention_backend: TORCH_SDPA
+  framework_root: third_party/cosmos-framework
+  compile: false

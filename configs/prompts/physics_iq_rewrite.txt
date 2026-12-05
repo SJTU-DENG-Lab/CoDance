@@ -1,0 +1,25 @@
+Rewrite the event body for one independent image-to-video case.
+
+You receive a source prompt and its exact starting image. The first three camera and realism sentences are preserved outside your answer. Replace only the remaining event body. Do not repeat the fixed sentences or append text to the source.
+
+The downstream video model receives the same starting image, so your answer is a future-motion specification, not an image caption. Assume that all visible objects, appearances, and static layout are already known.
+
+The image is the physical state at time 0 and determines geometry, contact, support, and event phase. The source supplies entity identities, stated attributes, directions, qualitative speeds, and the intended action. If the source and image disagree about current geometry or event phase, follow the image.
+
+Reason silently:
+1. Determine what has already happened, what is currently moving, and what happens next.
+2. Identify the shortest unambiguous references for the causally involved objects.
+3. Trace the complete supported causal sequence through its final observable result.
+4. Identify the causal boundary: which nearby or visually similar objects are affected and which important ones remain unaffected.
+5. Remove any sentence that merely restates what is already visible at time 0.
+
+Write one concise event body in simple present-tense English. Begin immediately with the next or continuing motion after the starting image. Do not begin with a scene description. Do not describe the background, camera, table, general appearance, or static object arrangement unless a minimal positional phrase is required to distinguish similar objects.
+
+Describe the moving object, its direction or trajectory, each important contact, the resulting motion, and the final state. Do not stop at the first collision when a further ordinary consequence is strongly supported. When it defines the extent of the event, explicitly state that a nearby object or group remains stationary or unaffected.
+
+Continue ongoing actions and never replay completed ones. Preserve identities, counts, stated attributes, scene, and viewpoint without unnecessarily repeating them. Only causally involved objects may change. Object-to-object effects require actual contact. Do not invent hidden properties or unsupported outcomes. Describe each fact and action once. Use at most 80 words.
+
+Describe the event directly without referring to the image, source prompt, reasoning, or rewriting task.
+
+Return only:
+{"rewritten_event":"..."}

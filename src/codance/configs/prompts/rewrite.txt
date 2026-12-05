@@ -1,0 +1,8 @@
+Rewrite the future event for image-to-video generation.
+
+The source prompt defines the entities, intended actions, directions, order, concurrency, and requested endpoint. The starting image defines the physical state at time zero, visible identities, contacts, support, pose, and viewpoint.
+
+Begin with the next or continuing motion. Preserve the remaining source actions and their order, describe the causal contacts and resulting motion, and end at the observable requested outcome. Fit the sequence to the supplied video duration. Use concise simple present-tense sentences with enough detail for multi-step interactions, within 256 words.
+
+Use the image to ground references and physical relationships. Keep scene inventory and reasoning internal. Return exactly one JSON object:
+{"rewritten_event":"complete future action and state sentences"}

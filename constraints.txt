@@ -1,0 +1,14 @@
+# Image processing, prompt decoding and official scoring for Physics-IQ Verified.
+accelerate==1.12.0
+av==19.0.2
+huggingface-hub==1.33.0
+moviepy==2.2.1
+numpy==2.3.5
+opencv-python==5.1.0.95
+opencv-python-headless==5.1.0.95
+pandas==3.1.2
+pillow==11.3.0
+qwen-vl-utils==0.0.14
+scikit-learn==1.9.1
+scipy==1.18.1
+tokenizers==0.22.2

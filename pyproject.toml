@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "codance"
+version = "0.1.0"
+description = "CoDance video inference and evaluation on Physics-IQ Verified"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+dependencies = [
+    "torch==2.11.0", "torchvision==0.26.0", "numpy>=1.26", "PyYAML>=6",
+    "av>=18", "opencv-python-headless>=4.10", "safetensors>=0.8", "huggingface-hub>=1",
+    "transformers==5.14.1", "diffusers==0.38.0", "qwen-vl-utils>=0.0.14",
+    "einops>=0.8", "loguru", "omegaconf", "pydantic>=2", "boto3",
+    "multi-storage-client==0.44.0",
+    "hydra-core", "nvidia-cudnn-frontend", "scipy", "imageio",
+]
+
+[project.optional-dependencies]
+gpu = ["vllm==0.24.0", "vllm-omni==0.24.0"]
+test = ["pytest>=9", "ruff>=0.15"]
+
+[project.scripts]
+codance = "codance.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/codance"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src/codance", "/configs/physics_iq_verified*.yaml", "/configs/prompts",
+    "/scripts/infer_physics_iq.sh", "/tests/test_inference.py",
+    "/LICENSE", "/THIRD_PARTY_NOTICES.md", "/README.md", "/pyproject.toml", "/constraints.txt",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["third_party/cosmos-framework"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+ignore = ["E501"]

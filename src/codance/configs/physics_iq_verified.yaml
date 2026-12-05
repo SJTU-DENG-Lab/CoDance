@@ -1,0 +1,45 @@
+# Data, weights and outputs are relative to the working directory.
+run:
+  name: codance
+  output_root: outputs/physics_iq_verified
+  seeds: [0, 1, 2, 3]           # Four independent benchmark runs.
+
+model:
+  cosmos: weights/Cosmos3-Nano
+  generator_checkpoint: weights/generator  # Initial video model export; null for base weights.
+  reasoner_adapter: weights/reasoner_lora.safetensors
+  reasoner_prompt: package://prompts/rewrite.txt
+  checkpoint: null              # Legacy joint checkpoint directory or checkpoints/latest.json.
+  lora_rank: 16
+  lora_alpha: 32
+
+benchmark:
+  root: data/physics-IQ-benchmark-verified
+  descriptions: data/physics-iq-benchmark/descriptions/best_practice/descriptions_base.csv
+
+reasoner:
+  do_sample: true
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  repetition_penalty: 1.0
+  presence_penalty: 1.5
+  max_completion_tokens: 8192
+
+generation:
+  height: 720
+  width: 1280
+  frames: 121                  # Conditioning frame + 120 generated frames; save the latter.
+  fps: 24
+  steps: 35                    # UniPC diffusion steps.
+  guidance_scale: 6.0
+  flow_shift: 10.0
+  max_text_tokens: 4096
+
+runtime:
+  gpus: null                    # Use all visible GPUs.
+  batch_size: 1                # Separate inputs per GPU forward; tune to available VRAM.
+  attention_backend: TORCH_SDPA
+  reasoner_attention_backend: TORCH_SDPA  # native selects the framework's installed kernels.
+  framework_root: third_party/cosmos-framework
+  compile: false
