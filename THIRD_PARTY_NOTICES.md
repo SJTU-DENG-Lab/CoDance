@@ -19,5 +19,5 @@ The CoDance-phy reference prompts are model outputs generated from the official 
 Verified switch frames and base best-practice descriptions. Anates Labs publishes the Verified
 dataset under CC BY 4.0. [Dataset and attribution](https://huggingface.co/datasets/Anates-Labs-Research/Physics-IQ-Verified)
 
-The ramp comparison in the README shows Cosmos3-Nano and CoDance generations from a
-Physics-IQ Verified switch frame. The preview and still come from the same five-second comparison.
+The three videos in the README show CoDance generations from images and instructions
+in the RBench benchmark. [RBench paper](https://arxiv.org/abs/2601.15282)

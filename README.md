@@ -19,24 +19,26 @@
   <a href="docs/inference.md"><strong>Inference&nbsp;guide</strong></a>
 </p>
 
-CoDance trains a vision-language reasoner and a video generator together using feedback from filmed motion. Given an image and an instruction, the reasoner describes what happens next and the generator renders it. This release runs **CoDance-phy** and scores its five-second continuations on **Physics-IQ Verified**.
+CoDance trains a vision-language reasoner and a video generator together using feedback from filmed motion. Given an image and an instruction, the reasoner describes what happens next and the generator renders it.
 
 <p align="center">
-  <a href="docs/assets/ramp-comparison.mp4">
+  <a href="docs/assets/rbench.mp4">
     <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/ramp-still.webp">
-      <img src="docs/assets/ramp-comparison.webp" width="960" alt="Side-by-side generations of a tennis ball rolling up a cardboard ramp. It stays near the top on the left and rolls back down on the right.">
+      <source media="(max-width: 700px) and (prefers-reduced-motion: reduce)" srcset="docs/assets/rbench-reel-still.webp">
+      <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/rbench-gallery-still.webp">
+      <source media="(max-width: 700px)" srcset="docs/assets/rbench-reel.webp">
+      <img src="docs/assets/rbench-gallery.webp" width="1264" alt="CoDance generations on RBench. A humanoid runs through a stream beside a dog, a robot dances in blue light, and a robot hands a key card to a guest.">
     </picture>
   </a>
 </p>
 
-**Ball on a ramp.** Cosmos3-Nano (left) keeps the ball near the top of the ramp. In CoDance (right), the ball slows on the way up, reverses direction and rolls back onto the table. [Watch at 24 fps](docs/assets/ramp-comparison.mp4)
+**Embodied video generation on RBench.** A humanoid runs through a stream alongside a dog, a robot turns mid-dance, and a guest takes a key card from a robot’s hand. [Watch all three clips in 720p](docs/assets/rbench.mp4)
 
 ## Quick start
 
-Start on Linux with Python 3.12 and an NVIDIA GPU. The setup guide covers the environment, model weights and benchmark data. [Set up inference](docs/inference.md)
+This release runs **CoDance-phy** on **Physics-IQ Verified** and scores its five-second continuations. Start on Linux with Python 3.12 and an NVIDIA GPU. [Set up the environment, weights and data](docs/inference.md)
 
-From the configured checkout, generate the center view of the ramp scene on one GPU. The command writes the MP4 under `outputs/physics_iq_verified/ramp/ramp-bpp-run_01/`.
+From the configured checkout, generate the center view of the benchmark’s ball-on-a-ramp scene on one GPU. The command writes the MP4 under `outputs/physics_iq_verified/ramp/ramp-bpp-run_01/`.
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 codance infer --sample-ids 0020 --run-name ramp
