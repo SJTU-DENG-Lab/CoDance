@@ -26,6 +26,11 @@ test = ["pytest>=9", "ruff>=0.15"]
 [project.scripts]
 codance = "codance.cli:main"
 
+[project.urls]
+Repository = "https://github.com/AlexHu-1215/CoDance"
+Paper = "https://arxiv.org/abs/2611.36916"
+"Model weights" = "https://huggingface.co/SJTU-DENG-Lab/CoDance-phy"
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/codance"]
 
@@ -33,6 +38,7 @@ packages = ["src/codance"]
 include = [
     "/src/codance", "/configs/physics_iq_verified*.yaml", "/configs/prompts",
     "/scripts/infer_physics_iq.sh", "/tests/test_inference.py",
+    "/docs", "/CITATION.cff",
     "/LICENSE", "/THIRD_PARTY_NOTICES.md", "/README.md", "/pyproject.toml", "/constraints.txt",
 ]
 
