@@ -105,11 +105,11 @@ CoDance leads all three measures of motion overlap with the filmed reference. It
 | Wan2.2-I2V-A14B | 51.1 | 20.5 | 28.5 | 28.9 | 33.2 | 32.2 |
 | Sora 2 | 37.3 | 27.0 | 26.9 | 14.8 | — | 26.5 |
 
-S-IoU measures spatial motion overlap, ST-IoU includes timing, and W-S-IoU weights regions by motion frequency. Higher is better in every metric, including the reverse-normalized mean squared error (MSE) score. A dash marks an unreported value. [Paper, Table 1](https://arxiv.org/html/2611.36916v1#S4.T1)
+S-IoU measures spatial motion overlap, ST-IoU includes timing, and W-S-IoU weights regions by motion frequency. Higher is better in every metric, including the reverse-normalized mean squared error (MSE) score. A dash marks an unreported value.
 
 ### RBench
 
-CoDance leads all five task categories. Seedance 2.0 leads the four robot embodiment categories and scores 66.3 overall. CoDance’s largest gain over Cosmos3-Nano is in manipulation, from 48.5 to 67.2. In one generated sequence, the light goes out as the robot presses the lamp switch. [Figure 5 in the paper](https://arxiv.org/html/2611.36916v1#S4.F5)
+CoDance leads all five task categories. Seedance 2.0 leads the four robot embodiment categories and scores 66.3 overall. CoDance’s largest gain over Cosmos3-Nano is in manipulation, from 48.5 to 67.2. In one generated sequence, the light goes out as the robot presses the lamp switch.
 
 | Model | Manip. | Spatial | Multi-entity | Long-horizon | Reasoning | Single-arm | Dual-arm | Quadruped | Humanoid | Mean |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -119,11 +119,11 @@ CoDance leads all five task categories. Seedance 2.0 leads the four robot embodi
 | Cosmos3-Nano + SFT | 62.7 | 53.6 | 43.0 | 56.6 | 47.5 | 71.8 | 71.5 | 74.2 | 72.2 | 61.5 |
 | Cosmos3-Nano | 48.5 | 57.1 | 45.0 | 57.9 | 45.3 | 64.5 | 65.8 | 75.0 | 69.2 | 58.7 |
 
-The mean weights all five task categories and all four robot embodiments equally. Seedance 2.0 and PF-Cosmos have the highest overall scores among the external baselines. [All models in Table 2](https://arxiv.org/html/2611.36916v1#S4.T2)
+The mean weights all five task categories and all four robot embodiments equally. Seedance 2.0 and PF-Cosmos have the highest overall scores among the external baselines.
 
 ### WorldArena
 
-A controller trained for each task maps frozen video-model features to robot actions. Across 100 trials per task, switching from Cosmos3-Nano to CoDance features raises success from 15% to 34% on `adjust_bottle` and from 13% to 49% on `click_bell`. [Paper, Table 3](https://arxiv.org/html/2611.36916v1#S4.T3.fig1)
+A controller trained for each task maps frozen video-model features to robot actions. Across 100 trials per task, switching from Cosmos3-Nano to CoDance features raises success from 15% to 34% on `adjust_bottle` and from 13% to 49% on `click_bell`.
 
 | Model | Adjust bottle | Click bell | Mean success |
 | --- | ---: | ---: | ---: |
