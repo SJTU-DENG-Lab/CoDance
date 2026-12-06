@@ -9,7 +9,7 @@ Use Linux, Python 3.12 and an NVIDIA GPU. The release was verified on NVIDIA L20
 Clone CoDance and run the remaining commands from its root directory.
 
 ```bash
-git clone https://github.com/AlexHu-1215/CoDance.git
+git clone https://github.com/SJTU-DENG-Lab/CoDance.git
 cd CoDance
 ```
 

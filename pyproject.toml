@@ -43,7 +43,7 @@ codance = "codance.cli:main"
 
 [project.urls]
 Homepage = "https://alexhu-1215.github.io/CoDance-Page/"
-Repository = "https://github.com/AlexHu-1215/CoDance"
+Repository = "https://github.com/SJTU-DENG-Lab/CoDance"
 Paper = "https://arxiv.org/abs/2611.36916"
 "Model weights" = "https://huggingface.co/collections/SJTU-DENG-Lab/codance"
 

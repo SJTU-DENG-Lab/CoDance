@@ -25,7 +25,7 @@
     <source media="(max-width: 600px)" srcset="docs/assets/badges/model.svg" width="80" height="33">
     <img src="docs/assets/badges/model.svg" width="92" height="38" alt="Model">
   </picture></a>
-  <a href="https://github.com/AlexHu-1215/CoDance"><picture>
+  <a href="https://github.com/SJTU-DENG-Lab/CoDance"><picture>
     <source media="(max-width: 365px)" srcset="docs/assets/badges/code.svg" width="112" height="46">
     <source media="(max-width: 600px)" srcset="docs/assets/badges/code.svg" width="80" height="33">
     <img src="docs/assets/badges/code.svg" width="92" height="38" alt="Code">
@@ -38,6 +38,8 @@
 </p>
 
 CoDance trains a vision-language reasoner and a video generator together using feedback from filmed motion. Given an image and an instruction, the reasoner describes what happens next and the generator renders it.
+
+[**CoDance-phy**](https://huggingface.co/SJTU-DENG-Lab/CoDance-phy) predicts how physical events unfold, with [inference and scoring on Physics-IQ Verified](#quick-start). [**CoDance-robo**](https://huggingface.co/SJTU-DENG-Lab/CoDance-robo) provides weights for embodied video generation.
 
 <p align="center">
   <a href="docs/assets/teaser.webp"><img src="docs/assets/teaser.webp" width="1024" alt="CoDance video frames show robots cooking, handling flowers and walking, alongside falling dominoes. Three bar charts compare CoDance with other models."></a><br>
@@ -67,7 +69,7 @@ Starting from Cosmos3-Nano, CoDanceRL samples several descriptions of what might
 
 ## Quick start
 
-The model collection contains **CoDance-phy** and **CoDance-robo**. The commands below run CoDance-phy on Physics-IQ Verified and score its five-second continuations. Start on Linux with Python 3.12 and an NVIDIA GPU. [Model collection](https://huggingface.co/collections/SJTU-DENG-Lab/codance) · [Set up the environment, weights and data](docs/inference.md)
+The commands below run CoDance-phy on Physics-IQ Verified and score its five-second continuations. Start on Linux with Python 3.12 and an NVIDIA GPU. [Model weights](https://huggingface.co/collections/SJTU-DENG-Lab/codance) · [Set up the environment, weights and data](docs/inference.md)
 
 From the configured checkout, generate the center view of the benchmark’s ball-on-a-ramp scene on one GPU. The command writes the MP4 under `outputs/physics_iq_verified/ramp/ramp-bpp-run_01/`.
 
