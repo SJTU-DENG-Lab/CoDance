@@ -30,7 +30,7 @@
     <source media="(max-width: 600px)" srcset="docs/assets/badges/code.svg" width="80" height="33">
     <img src="docs/assets/badges/code.svg" width="92" height="38" alt="Code">
   </picture></a>
-  <a href="https://alexhu-1215.github.io/CoDance-Page/"><picture>
+  <a href="https://sjtu-deng-lab.github.io/CoDance/"><picture>
     <source media="(max-width: 365px)" srcset="docs/assets/badges/page.svg" width="112" height="46">
     <source media="(max-width: 600px)" srcset="docs/assets/badges/page.svg" width="80" height="33">
     <img src="docs/assets/badges/page.svg" width="92" height="38" alt="Page">
@@ -61,7 +61,7 @@ CoDance trains a vision-language reasoner and a video generator together using f
 
 ## Method
 
-Starting from Cosmos3-Nano, CoDanceRL samples several descriptions of what might happen after a given frame, then generates several videos for each description. It compares each video with the recorded continuation using motion regions and point trajectories. Differences among videos for one description guide the generator. The mean reward for each description guides the reasoner. [Method on the project page](https://alexhu-1215.github.io/CoDance-Page/#method)
+Starting from Cosmos3-Nano, CoDanceRL samples several descriptions of what might happen after a given frame, then generates several videos for each description. It compares each video with the recorded continuation using motion regions and point trajectories. Differences among videos for one description guide the generator. The mean reward for each description guides the reasoner. [Method on the project page](https://sjtu-deng-lab.github.io/CoDance/#method)
 
 <p align="center">
   <a href="docs/assets/codancerl.webp"><img src="docs/assets/codancerl.webp" width="780" alt="CoDanceRL training loop. Each proposed description conditions multiple videos. Physical fidelity and trajectory rewards update both the reasoner and the generator."></a>
@@ -86,7 +86,7 @@ codance score outputs/physics_iq_verified/codance-phy --workers 2
 
 ## Results
 
-We compare the pretrained Cosmos3-Nano model, its checkpoint after supervised fine-tuning (SFT), and CoDance after joint reinforcement learning of the reasoner and generator. [Full benchmark tables](https://alexhu-1215.github.io/CoDance-Page/#results)
+We compare the pretrained Cosmos3-Nano model, its checkpoint after supervised fine-tuning (SFT), and CoDance after joint reinforcement learning of the reasoner and generator. [Full benchmark tables](https://sjtu-deng-lab.github.io/CoDance/#results)
 
 ### Physics-IQ Verified
 
