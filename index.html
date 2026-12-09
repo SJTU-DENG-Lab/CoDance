@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbf9ff">
+  <title>CoDance · Aligning Physical Reasoning and Video Generation via Coupled Reinforcement Learning</title>
+  <meta name="description" content="CoDance trains a vision-language reasoner and a video generator together using physical feedback. Explore generated videos, synchronized comparisons, and benchmark results.">
+  <meta name="citation_title" content="Aligning Physical Reasoning and Video Generation via Coupled Reinforcement Learning">
+  <meta name="citation_author" content="Hu, Yanzhe">
+  <meta name="citation_author" content="Li, Xiang">
+  <meta name="citation_author" content="Zhang, Yuzheng">
+  <meta name="citation_author" content="Li, Qiuyue">
+  <meta name="citation_author" content="Deng, Zhijie">
+  <meta name="citation_publication_date" content="2026/11/27">
+  <meta name="citation_arxiv_id" content="2611.36916">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2611.36916">
+  <link rel="canonical" href="https://sjtu-deng-lab.github.io/CoDance/">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script>
+    try {
+      const saved = localStorage.getItem('codance-theme');
+      document.documentElement.dataset.theme = saved === 'dark' || saved === 'light'
+        ? saved : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch {}
+  </script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-paper" viewBox="0 0 24 24"><path d="M7 3.5h7l4.5 4.7V20a.5.5 0 0 1-.5.5H7a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1Z"/><path d="M14 3.5V9h4.5M9 13h6m-6 3h6"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7.5 5v14m9-14v14M3 10h4.5M3 14h4.5m9-4H21m-4.5 4H21"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8.5 4.5h-1c-2 0-2 1.5-2 3.3v1.5c0 1.6-.8 2.7-2 2.7 1.2 0 2 1.1 2 2.7v1.5c0 1.8 0 3.3 2 3.3h1m7-15h1c2 0 2 1.5 2 3.3v1.5c0 1.6.8 2.7 2 2.7-1.2 0-2 1.1-2 2.7v1.5c0 1.8 0 3.3-2 3.3h-1"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.7"/><path d="M12 2.5v2m0 15v2m9.5-9.5h-2m-15 0h-2m16.2-6.7-1.5 1.5m-10.4 10.4-1.5 1.5m13.4 0-1.5-1.5M6.8 6.8 5.3 5.3"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="m14.5 5.8-6 6.2 6 6.2"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m9.5 5.8 6 6.2-6 6.2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 4.8v14.4l11-7.2Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5.5v13m7-13v13" stroke-width="3.1"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-6.5 6.5M10 20H4v-6m0 6 6.5-6.5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11m0-11-11 11"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11.5" height="12.5" rx="2"/><path d="M15 7.5V5.8A2.3 2.3 0 0 0 12.7 3.5h-7a2.3 2.3 0 0 0-2.2 2.3v8A2.2 2.2 0 0 0 5.7 16h1.8"/></symbol>
+    <symbol id="i-drag" viewBox="0 0 24 24"><path d="m8.5 8.5-3.4 3.5 3.4 3.5m7-7 3.4 3.5-3.4 3.5"/></symbol>
+    <symbol id="i-split" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14"/></symbol>
+  </svg>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell nav-bar">
+      <a class="brand" href="#top" aria-label="CoDance home"><img src="assets/images/codance-mark.png" width="40" height="24" alt=""><span class="wordmark">CoDance</span></a>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="#gallery">Gallery</a><a href="#overview">Overview</a><a href="#method">Method</a><a href="#comparisons">Comparisons</a><a href="#results">Results</a><a href="#citation">Cite</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-button theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+          <svg class="icon"><use class="theme-moon" href="#i-moon"/><use class="theme-sun" href="#i-sun"/></svg>
+        </button>
+        <button class="icon-button menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation"><svg class="icon"><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="paper-title">
+      <div class="orbit orbit-left" aria-hidden="true"></div><div class="orbit orbit-right" aria-hidden="true"></div>
+      <div class="shell hero-inner">
+        <h1 id="paper-title">
+          <span class="hero-name wordmark">CoDance</span>
+          <span class="paper-title"><span>Aligning Physical Reasoning and Video Generation</span> <span>via Coupled Reinforcement Learning</span></span>
+        </h1>
+        <p class="authors">
+          <span>Yanzhe Hu<sup>1,2,*</sup></span><span>Xiang Li<sup>1,*</sup></span><span>Yuzheng Zhang<sup>3</sup></span><span>Qiuyue Li<sup>4</sup></span><span>Zhijie Deng<sup>1,†</sup></span>
+        </p>
+        <p class="affiliations">
+          <span><sup>1</sup> Shanghai Jiao Tong University</span><span><sup>2</sup> Huazhong University of Science and Technology</span><span><sup>3</sup> East China Normal University</span><span><sup>4</sup> The Hong Kong Polytechnic University</span>
+        </p>
+        <p class="author-notes"><span><sup>*</sup> Equal contribution</span><span><sup>†</sup> <a href="mailto:zhijied@sjtu.edu.cn">Corresponding author</a></span></p>
+        <nav class="hero-actions" aria-label="Project resources">
+          <a href="https://arxiv.org/abs/2611.36916" target="_blank" rel="noopener">
+            <span>Paper</span><img src="assets/badges/paper.svg?v=2" alt="" width="92" height="38">
+          </a>
+          <a href="https://huggingface.co/collections/SJTU-DENG-Lab/codance" target="_blank" rel="noopener">
+            <span>Model</span><img src="assets/badges/model.svg?v=2" alt="" width="92" height="38">
+          </a>
+          <a href="https://github.com/SJTU-DENG-Lab/CoDance" target="_blank" rel="noopener">
+            <span>Code</span><img src="assets/badges/code.svg?v=2" alt="" width="92" height="38">
+          </a>
+          <a href="https://sjtu-deng-lab.github.io/CoDance/" aria-current="page">
+            <span>Page</span><img src="assets/badges/page.svg?v=2" alt="" width="92" height="38">
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <section id="gallery" class="gallery-section" aria-labelledby="gallery-title">
+      <div class="shell">
+        <div class="gallery-heading">
+          <h2 id="gallery-title">Generation gallery</h2>
+          <div class="gallery-controls js-controls" hidden>
+            <button class="icon-button preview-toggle" type="button" aria-label="Pause gallery previews" title="Pause gallery previews"><svg class="icon"><use href="#i-pause"/></svg></button>
+            <div class="gallery-pager" hidden>
+              <span class="control-separator"></span>
+              <span class="gallery-count" aria-live="polite"></span>
+              <button class="icon-button gallery-prev" type="button" aria-label="Previous gallery examples"><svg class="icon"><use href="#i-prev"/></svg></button>
+              <button class="icon-button gallery-next" type="button" aria-label="Next gallery examples"><svg class="icon"><use href="#i-next"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="gallery-track" id="gallery-track" role="list" aria-label="Generated video examples">
+          <article class="clip" role="listitem" data-prompt="A humanoid robot jogs through a shallow forest stream alongside a brown dog.">
+            <a href="assets/media/stream.mp4"><div class="clip-image"><video muted loop playsinline preload="none" poster="assets/images/stream.webp" aria-hidden="true"></video><span class="clip-open"><svg class="icon"><use href="#i-expand"/></svg></span></div>
+              <div class="clip-caption"><h3>Running through a stream</h3><span class="clip-dataset">RBench</span></div></a>
+          </article>
+          <article class="clip" role="listitem" data-prompt="The robot dances in an empty, blue-lit space.">
+            <a href="assets/media/dance.mp4"><div class="clip-image"><video muted loop playsinline preload="none" poster="assets/images/dance.webp" aria-hidden="true"></video><span class="clip-open"><svg class="icon"><use href="#i-expand"/></svg></span></div>
+              <div class="clip-caption"><h3>A dance in blue light</h3><span class="clip-dataset">RBench</span></div></a>
+          </article>
+          <article class="clip" role="listitem" data-prompt="A robot offers a room key card to a guest, who reaches out to take it.">
+            <a href="assets/media/handoff.mp4"><div class="clip-image"><video muted loop playsinline preload="none" poster="assets/images/handoff.webp" aria-hidden="true"></video><span class="clip-open"><svg class="icon"><use href="#i-expand"/></svg></span></div>
+              <div class="clip-caption"><h3>Handing over a key card</h3><span class="clip-dataset">RBench</span></div></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="teaser" class="teaser-section" aria-label="Paper teaser">
+      <div class="shell reading-shell">
+        <figure class="paper-figure">
+          <a href="assets/images/teaser.webp" target="_blank" rel="noopener" aria-label="Open the full-resolution paper teaser">
+            <img src="assets/images/teaser.webp" srcset="assets/images/teaser-small.webp 1080w, assets/images/teaser.webp 2520w" sizes="(max-width: 1160px) 91vw, 1056px" width="2520" height="1426" loading="lazy" alt="Frame sequences show robots cooking, handling flowers, folding fabric, and walking, alongside falling dominoes. Three bar charts compare CoDance with other models on Physics-IQ Verified, RBench, and WorldArena.">
+          </a>
+          <figcaption>
+            <span><strong>CoDance generations and benchmark results.</strong> Selected video frames show manipulation, locomotion, and domino interactions. The charts compare physical consistency, embodied video generation, and closed-loop planning.</span>
+            <a href="assets/images/teaser.webp" target="_blank" rel="noopener"><svg class="icon"><use href="#i-expand"/></svg>Enlarge figure</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="content-section" id="overview" aria-labelledby="abstract-title">
+      <div class="shell reading-shell">
+        <div class="section-intro">
+          <h2 id="abstract-title">Abstract</h2>
+          <div class="intro-copy">
+            <p>A ball rolling up a ramp should slow down and roll back. The base video model captures the climb but leaves the ball near the top. A robot planning from that prediction would expect the ball in the wrong place.</p>
+            <p><strong>CoDance</strong> trains a vision-language reasoner and a flow-based video generator together. Given an image and an instruction, the reasoner describes how the scene should evolve. The generator uses that description to produce a video. During training, both learn from how closely the generated motion follows a real continuation. We evaluate the resulting model on physical events, robotic interactions, and closed-loop action planning.</p>
+          </div>
+        </div>
+        <div class="metrics">
+          <div><span class="metric-value">48.3</span><h3>Physics-IQ Verified</h3><p>IQ-Score for physical consistency</p></div>
+          <div><span class="metric-value">67.9</span><h3>RBench</h3><p>Mean embodied generation score</p></div>
+          <div><span class="metric-value">41.5<span>%</span></span><h3>WorldArena</h3><p>Mean success on two planning tasks</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section method-section" id="method" aria-labelledby="method-title">
+      <div class="shell reading-shell">
+        <div class="section-intro">
+          <h2 id="method-title">Training with CoDanceRL</h2>
+          <p class="intro-copy">Starting from Cosmos3-Nano, CoDanceRL samples several prompt rewrites for an image, then generates multiple videos per rewrite. Each video supplies feedback to both the reasoner that proposed the motion and the generator that realized it.</p>
+        </div>
+        <figure class="paper-figure method-figure">
+          <a href="assets/images/codancerl.webp" target="_blank" rel="noopener" aria-label="Open the full-resolution CoDanceRL training diagram"><img src="assets/images/codancerl.webp" alt="The reasoner proposes alternative rewrites. The generator produces video rollouts for each one. Rewards comparing each rollout with a real video return to both policies through hierarchical normalization." width="2344" height="1182" loading="lazy"></a>
+          <figcaption><span>CoDanceRL training loop</span><a href="assets/images/codancerl.webp" target="_blank" rel="noopener"><svg class="icon"><use href="#i-expand"/></svg>Enlarge figure</a></figcaption>
+        </figure>
+        <div class="method-points">
+          <article><h3>Coupled policy optimization</h3><p>The reasoner learns which rewrites lead to better videos. The generator learns which motions best realize a given rewrite.</p></article>
+          <article><h3>Physics-aware feedback</h3><p>One reward compares appearance and motion regions with a real video. A second tracks how points move relative to each other, including the timing of contact.</p></article>
+          <article><h3>Hierarchical reward normalization</h3><p>Comparisons among videos for one rewrite guide the generator. Average rewards across rewrites guide the reasoner.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section comparison-section" id="comparisons" aria-labelledby="comparison-title">
+      <div class="shell reading-shell">
+        <div class="section-intro">
+          <h2 id="comparison-title">Compare generations</h2>
+          <p class="intro-copy">Watch Cosmos3-Nano and CoDance on the same benchmark scene, each with its own prompt rewrite. The two clips play in sync. Drag the divider to inspect either output.</p>
+        </div>
+        <div class="comparison-layout">
+          <figure class="pair">
+            <div class="pair-frame" id="pair-frame">
+              <video id="pair-video" controls muted playsinline preload="none" src="assets/media/ramp-pair.mp4" poster="assets/images/ramp-pair.webp" aria-label="Synchronized outputs from Cosmos3-Nano and CoDance"></video>
+              <canvas id="pair-canvas" width="960" height="540" aria-hidden="true" hidden></canvas>
+              <div class="pair-label label-base">Cosmos3-Nano</div><div class="pair-label label-ours">CoDance</div>
+              <div class="wipe-overlay" hidden>
+                <div class="wipe-rule"><span><svg class="icon"><use href="#i-drag"/></svg></span></div>
+                <input id="wipe-range" type="range" min="0" max="100" value="50" step="1" aria-label="Comparison divider, percentage showing Cosmos3-Nano">
+              </div>
+            </div>
+            <div class="player-bar js-controls" hidden>
+              <button class="icon-button" id="pair-play" type="button" aria-label="Play comparison" title="Play comparison"><svg class="icon"><use href="#i-play"/></svg></button>
+              <input class="timeline" id="pair-time" type="range" aria-label="Comparison playback position in seconds" min="0" max="5" value="0" step="0.01">
+              <span class="time-readout" id="pair-clock">0:00 / 0:05</span>
+              <button class="view-button" id="pair-view" type="button" aria-pressed="false" title="Toggle side-by-side view"><svg class="icon"><use href="#i-split"/></svg>Side by side</button>
+            </div>
+            <figcaption class="pair-caption">
+              <p id="case-observation">The ball slows as it climbs the ramp, then rolls back down in the CoDance clip. In the base model output, it lingers near the top.</p>
+              <a id="case-extra" href="assets/media/ramp-reference.mp4" target="_blank" rel="noopener"><svg class="icon"><use href="#i-film"/></svg>Real reference video</a>
+            </figcaption>
+          </figure>
+          <div class="case-list" aria-label="Comparison scenes">
+            <a class="case-option" href="assets/media/ramp-pair.mp4" data-case="ramp" aria-current="true" data-extra="ramp-reference" data-observation="The ball slows as it climbs the ramp, then rolls back down in the CoDance clip. In the base model output, it lingers near the top."><span class="case-thumb"><img src="assets/images/ramp-pair.webp" alt="" loading="lazy"></span><span><strong>Ball on a ramp</strong><small>Physics-IQ Verified · Gravity</small></span></a>
+            <a class="case-option" href="assets/media/turntable-pair.mp4" data-case="turntable" data-extra="turntable-reference" data-observation="The cup and block rotate with the platform in the CoDance clip. An extra blue block appears in the base model output, and the cup moves off its support."><span class="case-thumb"><img src="assets/images/turntable-pair.webp" alt="" loading="lazy"></span><span><strong>Objects on a turntable</strong><small>Physics-IQ Verified · Rotation</small></span></a>
+            <a class="case-option" href="assets/media/orange-pair.mp4" data-case="orange" data-extra="orange-reference" data-observation="CoDance shows the knife cutting the orange half into two wedges. In the base model output, the pieces grow rounder and larger after the cut."><span class="case-thumb"><img src="assets/images/orange-pair.webp" alt="" loading="lazy"></span><span><strong>Cutting an orange</strong><small>Physics-IQ Verified · Shape</small></span></a>
+          </div>
+        </div>
+        <p class="table-note">The filmed reference clips come from Anates Labs’ <a class="table-source" href="https://huggingface.co/datasets/Anates-Labs-Research/Physics-IQ-Verified">Physics-IQ Verified</a> dataset, released under <a class="table-source" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+      </div>
+    </section>
+
+    <section class="content-section" id="results" aria-labelledby="results-title">
+      <div class="shell reading-shell">
+        <div class="section-intro">
+          <h2 id="results-title">Benchmark results</h2>
+          <p class="intro-copy">Physics-IQ Verified measures agreement with filmed physical events. RBench scores how well a generated robot interaction follows an instruction. WorldArena tests whether a controller can use the model’s features to complete a task.</p>
+        </div>
+        <div class="benchmark-tabs" role="tablist" aria-label="Benchmark" hidden>
+          <button type="button" role="tab" id="physics-tab" aria-controls="physics-results" aria-selected="true">Physics-IQ Verified</button>
+          <button type="button" role="tab" id="rbench-tab" aria-controls="rbench-results" aria-selected="false">RBench</button>
+          <button type="button" role="tab" id="worldarena-tab" aria-controls="worldarena-results" aria-selected="false">WorldArena</button>
+        </div>
+
+        <section class="benchmark-panel" id="physics-results" aria-labelledby="physics-heading">
+          <div class="benchmark-heading"><h3 id="physics-heading">Physical consistency</h3><a class="table-source" href="https://arxiv.org/html/2611.36916v1#S4.T1" target="_blank" rel="noopener" aria-label="Open Table 1 in the paper"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>Paper, Table 1</a></div>
+          <p class="benchmark-reading">CoDance reaches an <strong>IQ-Score of 48.3</strong>, up 13.5 points over Cosmos3-Nano and 7.7 over PhiZero. It leads on all three motion-overlap measures. PhiZero has the highest reconstruction score at 41.7.</p>
+          <div class="table-wrap" role="region" aria-label="Physics-IQ Verified results by IQ-Score" tabindex="0">
+            <table class="score-table physics-table">
+              <caption class="visually-hidden">Physics-IQ Verified results by IQ-Score. Bold values are column leaders.</caption>
+              <thead><tr><th scope="col">Model</th><th scope="col">S-IoU</th><th scope="col">ST-IoU</th><th scope="col">W-S-IoU</th><th scope="col">MSE score</th><th scope="col">Held-out judge</th><th scope="col">IQ-Score</th></tr></thead>
+              <tbody>
+                <tr class="our-result"><th scope="row">CoDance</th><td><strong>60.2</strong></td><td><strong>50.0</strong></td><td><strong>48.3</strong></td><td>34.5</td><td><strong>61.4</strong></td><td><strong>48.3</strong></td></tr>
+                <tr><th scope="row">PhiZero</th><td>57.4</td><td>36.3</td><td>26.8</td><td><strong>41.7</strong></td><td>33.9</td><td>40.6</td></tr>
+                <tr><th scope="row">Cosmos3-Super I2V</th><td>46.4</td><td>49.3</td><td>34.7</td><td>27.8</td><td>36.4</td><td>39.5</td></tr>
+                <tr><th scope="row">Seedance 2.0</th><td>57.3</td><td>33.0</td><td>41.6</td><td>24.6</td><td>41.9</td><td>39.1</td></tr>
+                <tr><th scope="row">Cosmos3-Nano + SFT</th><td>44.3</td><td>38.0</td><td>32.5</td><td>35.6</td><td>42.3</td><td>37.6</td></tr>
+                <tr><th scope="row">MiniMax-H3 Max</th><td>54.9</td><td>38.2</td><td>24.5</td><td>27.2</td><td aria-label="Not reported">—</td><td>36.2</td></tr>
+                <tr><th scope="row">Grok-Imagine-Video</th><td>52.7</td><td>21.4</td><td>35.7</td><td>29.6</td><td aria-label="Not reported">—</td><td>34.8</td></tr>
+                <tr><th scope="row">Cosmos3-Nano</th><td>45.2</td><td>26.5</td><td>31.3</td><td>36.3</td><td>31.7</td><td>34.8</td></tr>
+                <tr><th scope="row">Magi-1 24B + GeoPhys</th><td aria-label="Not reported">—</td><td aria-label="Not reported">—</td><td aria-label="Not reported">—</td><td aria-label="Not reported">—</td><td aria-label="Not reported">—</td><td>33.7</td></tr>
+                <tr><th scope="row">HunyuanVideo 1.5</th><td>47.1</td><td>26.9</td><td>29.7</td><td>30.0</td><td>26.7</td><td>33.4</td></tr>
+                <tr><th scope="row">Wan2.2-I2V-A14B</th><td>51.1</td><td>20.5</td><td>28.5</td><td>28.9</td><td>33.2</td><td>32.2</td></tr>
+                <tr><th scope="row">Sora 2</th><td>37.3</td><td>27.0</td><td>26.9</td><td>14.8</td><td aria-label="Not reported">—</td><td>26.5</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">S-IoU measures spatial overlap of motion, ST-IoU includes timing, and W-S-IoU weights regions by motion frequency. The paper reverse-normalizes mean squared error (MSE), so higher scores are better in every column. A separate vision-language model provides the held-out judge score. Dashes mark unreported scores.</p>
+          <details class="result-detail">
+            <summary>Held-out judge scores by criterion <svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></summary>
+            <p class="table-note">An independent vision-language judge evaluates 198 five-second continuations across 66 scenes and three viewpoints. CoDance scores 61.39 overall. Its largest gain over Cosmos3-Nano is in temporal coherence, from 45.45 to 77.68. The overall score aggregates judgments per video.</p>
+            <div class="table-wrap" role="region" aria-label="Held-out VLM judging on Physics-IQ Verified" tabindex="0">
+              <table class="score-table judge-table">
+                <caption class="visually-hidden">Held-out VLM judging on Physics-IQ Verified. Bold values are column leaders.</caption>
+                <thead><tr><th scope="col">Model</th><th scope="col">Reference event fidelity</th><th scope="col">Trajectory fidelity</th><th scope="col">Physical plausibility</th><th scope="col">Temporal coherence</th><th scope="col">Entity and scene consistency</th><th scope="col">Overall</th></tr></thead>
+                <tbody>
+                  <tr class="our-result"><th scope="row">CoDance</th><td><strong>69.22</strong></td><td><strong>56.34</strong></td><td><strong>66.19</strong></td><td><strong>77.68</strong></td><td><strong>82.98</strong></td><td><strong>61.39</strong></td></tr>
+                  <tr><th scope="row">Seedance 2 Pro</th><td>47.22</td><td>37.25</td><td>51.14</td><td>55.68</td><td>73.61</td><td>41.89</td></tr>
+                  <tr><th scope="row">Cosmos3-Super I2V</th><td>42.68</td><td>32.70</td><td>42.30</td><td>51.89</td><td>63.64</td><td>36.40</td></tr>
+                  <tr><th scope="row">PhiZero</th><td>38.51</td><td>30.30</td><td>46.97</td><td>49.62</td><td>73.11</td><td>33.90</td></tr>
+                  <tr><th scope="row">Wan2.2</th><td>40.40</td><td>28.91</td><td>37.25</td><td>45.45</td><td>59.72</td><td>33.18</td></tr>
+                  <tr><th scope="row">Cosmos3-Nano</th><td>37.25</td><td>27.53</td><td>40.40</td><td>45.45</td><td>64.27</td><td>31.69</td></tr>
+                  <tr><th scope="row">HunyuanVideo-1.5</th><td>34.34</td><td>23.48</td><td>30.68</td><td>41.79</td><td>45.33</td><td>26.70</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <a class="table-source" href="https://arxiv.org/html/2611.36916v1#A4.T7" target="_blank" rel="noopener" aria-label="Open Table 7 in the paper"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>Paper, Table 7</a>
+          </details>
+        </section>
+
+        <section class="benchmark-panel" id="rbench-results" aria-labelledby="rbench-heading">
+          <div class="benchmark-heading"><h3 id="rbench-heading">Embodied video generation</h3><a class="table-source" href="https://arxiv.org/html/2611.36916v1#S4.T2" target="_blank" rel="noopener" aria-label="Open Table 2 in the paper"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>Paper, Table 2</a></div>
+          <p class="benchmark-reading">CoDance averages <strong>67.9</strong>, compared with 58.7 for Cosmos3-Nano and 66.3 for Seedance 2.0. CoDance leads all five task categories, with manipulation improving from 48.5 to 67.2 over the base model. Seedance 2.0 leads all four embodiment categories.</p>
+          <div class="table-wrap" role="region" aria-label="RBench results by nine-category mean" tabindex="0">
+            <table class="score-table rbench-table">
+              <caption class="visually-hidden">RBench results by nine-category mean. Bold values are column leaders.</caption>
+              <colgroup></colgroup><colgroup span="5"></colgroup><colgroup span="4"></colgroup><colgroup></colgroup>
+              <thead>
+                <tr><th rowspan="2" scope="col">Model</th><th colspan="5" scope="colgroup">Task categories</th><th colspan="4" scope="colgroup">Embodiments</th><th rowspan="2" scope="col">Mean</th></tr>
+                <tr><th scope="col">Manipulation</th><th scope="col">Spatial</th><th scope="col">Multi-entity</th><th scope="col">Long-horizon</th><th scope="col">Reasoning</th><th scope="col">Single-arm</th><th scope="col">Dual-arm</th><th scope="col">Quadruped</th><th scope="col">Humanoid</th></tr>
+              </thead>
+              <tbody>
+                <tr class="our-result"><th scope="row">CoDance</th><td><strong>67.2</strong></td><td><strong>72.6</strong></td><td><strong>56.2</strong></td><td><strong>67.7</strong></td><td><strong>56.7</strong></td><td>70.0</td><td>71.8</td><td>76.6</td><td>72.3</td><td><strong>67.9</strong></td></tr>
+                <tr><th scope="row">Seedance 2.0</th><td>63.4</td><td>59.0</td><td>54.7</td><td>66.5</td><td>54.5</td><td><strong>72.8</strong></td><td><strong>73.4</strong></td><td><strong>78.2</strong></td><td><strong>73.8</strong></td><td>66.3</td></tr>
+                <tr><th scope="row">PF-Cosmos</th><td>58.9</td><td>69.7</td><td>51.3</td><td>60.8</td><td>53.0</td><td>69.3</td><td>70.0</td><td>72.2</td><td>69.0</td><td>63.8</td></tr>
+                <tr><th scope="row">Cosmos3-Nano + SFT</th><td>62.7</td><td>53.6</td><td>43.0</td><td>56.6</td><td>47.5</td><td>71.8</td><td>71.5</td><td>74.2</td><td>72.2</td><td>61.5</td></tr>
+                <tr><th scope="row">Wan2.6</th><td>54.6</td><td>65.6</td><td>47.9</td><td>51.4</td><td>53.1</td><td>66.6</td><td>68.1</td><td>72.3</td><td>66.7</td><td>60.7</td></tr>
+                <tr><th scope="row">Veo 3.1</th><td>54.1</td><td>47.4</td><td>53.4</td><td>59.2</td><td>46.7</td><td>67.0</td><td>66.6</td><td>74.3</td><td>70.4</td><td>59.9</td></tr>
+                <tr><th scope="row">Cosmos3-Nano</th><td>48.5</td><td>57.1</td><td>45.0</td><td>57.9</td><td>45.3</td><td>64.5</td><td>65.8</td><td>75.0</td><td>69.2</td><td>58.7</td></tr>
+                <tr><th scope="row">Seedance 1.5</th><td>57.7</td><td>49.5</td><td>48.4</td><td>57.0</td><td>47.0</td><td>64.8</td><td>64.1</td><td>68.0</td><td>69.2</td><td>58.4</td></tr>
+                <tr><th scope="row">Cosmos3-Super</th><td>48.7</td><td>64.2</td><td>44.4</td><td>59.1</td><td>39.5</td><td>61.5</td><td>62.3</td><td>73.9</td><td>69.1</td><td>58.1</td></tr>
+                <tr><th scope="row">Hailuo v2</th><td>56.0</td><td>63.7</td><td>38.6</td><td>54.5</td><td>47.4</td><td>59.4</td><td>61.1</td><td>64.0</td><td>63.5</td><td>56.5</td></tr>
+                <tr><th scope="row">Kling 2.6</th><td>52.9</td><td>59.8</td><td>36.4</td><td>53.0</td><td>35.8</td><td>57.0</td><td>60.5</td><td>63.7</td><td>61.3</td><td>53.4</td></tr>
+                <tr><th scope="row">Abot-PhysWorld</th><td>48.6</td><td>54.8</td><td>43.4</td><td>52.3</td><td>45.4</td><td>66.2</td><td>66.8</td><td>53.1</td><td>45.5</td><td>52.9</td></tr>
+                <tr><th scope="row">Wan2.2-I2V-A14B</th><td>38.1</td><td>45.4</td><td>37.3</td><td>50.1</td><td>33.0</td><td>60.8</td><td>58.2</td><td>69.0</td><td>64.8</td><td>50.7</td></tr>
+                <tr><th scope="row">HunyuanVideo 1.5</th><td>44.2</td><td>31.6</td><td>31.2</td><td>43.8</td><td>36.4</td><td>51.3</td><td>52.6</td><td>63.4</td><td>59.5</td><td>46.0</td></tr>
+                <tr><th scope="row">LongCat-Video</th><td>37.2</td><td>31.0</td><td>22.0</td><td>38.4</td><td>18.6</td><td>58.6</td><td>57.6</td><td>68.1</td><td>62.1</td><td>43.7</td></tr>
+                <tr><th scope="row">DreamGen (gr1)</th><td>31.2</td><td>37.2</td><td>29.7</td><td>33.4</td><td>21.5</td><td>56.4</td><td>53.2</td><td>57.9</td><td>57.5</td><td>42.0</td></tr>
+                <tr><th scope="row">LTX-2</th><td>28.4</td><td>30.4</td><td>23.3</td><td>38.6</td><td>16.4</td><td>45.3</td><td>42.4</td><td>62.2</td><td>55.5</td><td>38.1</td></tr>
+                <tr><th scope="row">Wan2.2-TI2V-5B</th><td>33.1</td><td>31.3</td><td>14.2</td><td>31.8</td><td>23.4</td><td>43.6</td><td>44.8</td><td>59.0</td><td>60.7</td><td>38.0</td></tr>
+                <tr><th scope="row">Sora 2</th><td>20.8</td><td>26.8</td><td>18.6</td><td>25.5</td><td>11.5</td><td>47.6</td><td>51.3</td><td>66.4</td><td>56.1</td><td>36.1</td></tr>
+                <tr><th scope="row">Vidar</th><td>7.3</td><td>10.6</td><td>5.0</td><td>5.4</td><td>5.0</td><td>38.2</td><td>41.0</td><td>37.4</td><td>35.7</td><td>20.6</td></tr>
+                <tr><th scope="row">UnifoLM-WMA-0</th><td>3.6</td><td>4.0</td><td>1.8</td><td>6.2</td><td>0.0</td><td>26.8</td><td>19.4</td><td>29.3</td><td>20.0</td><td>12.3</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">The evaluation uses 650 image–instruction pairs. Each of the five task subsets contains 50 examples, and each of the four embodiment subsets contains 100. The reported mean gives each of the nine category scores equal weight.</p>
+        </section>
+
+        <section class="benchmark-panel" id="worldarena-results" aria-labelledby="worldarena-heading">
+          <div class="benchmark-heading"><h3 id="worldarena-heading">Closed-loop action planning</h3><a class="table-source" href="https://arxiv.org/html/2611.36916v1#S4.T3.fig1" target="_blank" rel="noopener" aria-label="Open Table 3 in the paper"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>Paper, Table 3</a></div>
+          <p class="benchmark-reading">A task-specific controller reads features from the frozen video model to choose robot actions. Mean success rises from 14.0% with Cosmos3-Nano to <strong>41.5% with CoDance</strong>. On the bell task alone, success rises from 13.0% to 49.0%.</p>
+          <div class="table-wrap" role="region" aria-label="WorldArena closed-loop success rates" tabindex="0">
+            <table class="score-table world-table">
+              <caption class="visually-hidden">WorldArena closed-loop success rates. Bold values are column leaders.</caption>
+              <thead><tr><th scope="col">Model</th><th scope="col">Adjust bottle</th><th scope="col">Click bell</th><th scope="col">Mean success</th></tr></thead>
+              <tbody>
+                <tr class="our-result"><th scope="row">CoDance</th><td><strong>34.0%</strong></td><td><strong>49.0%</strong></td><td><strong>41.5%</strong></td></tr>
+                <tr><th scope="row">PhysisForcing</th><td>22.0%</td><td>26.0%</td><td>24.0%</td></tr>
+                <tr><th scope="row">Cosmos3-Nano + SFT</th><td>21.0%</td><td>24.0%</td><td>22.5%</td></tr>
+                <tr><th scope="row">WoW</th><td>20.0%</td><td>21.0%</td><td>20.5%</td></tr>
+                <tr><th scope="row">TesserAct</th><td>1.0%</td><td>35.0%</td><td>18.0%</td></tr>
+                <tr><th scope="row">Wan2.2-TI2V-5B</th><td>12.0%</td><td>20.0%</td><td>16.0%</td></tr>
+                <tr><th scope="row">RoboMaster</th><td>8.0%</td><td>20.0%</td><td>14.0%</td></tr>
+                <tr><th scope="row">Cosmos3-Nano</th><td>15.0%</td><td>13.0%</td><td>14.0%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">Each task uses ten held-out initial conditions and ten trials per condition, for 100 rollouts. The reported mean weights bottle adjustment and bell pressing equally.</p>
+          <details class="result-detail">
+            <summary>Three additional RoboTwin 2.0 tasks <svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></summary>
+            <p class="table-note">In the supplementary evaluation, mean success across these three tasks rises from 15.7% to 42.3%. Shaking a bottle shows the largest gain, from 5.0% to 49.0%.</p>
+            <div class="table-wrap" role="region" aria-label="Success rates on additional RoboTwin 2.0 tasks" tabindex="0">
+              <table class="score-table robotwin-table">
+                <caption class="visually-hidden">Success rates on additional RoboTwin 2.0 tasks. Bold values are column leaders.</caption>
+                <thead><tr><th scope="col">Model</th><th scope="col">Lift pot</th><th scope="col">Press stapler</th><th scope="col">Shake bottle</th><th scope="col">Mean success</th></tr></thead>
+                <tbody>
+                  <tr class="our-result"><th scope="row">CoDance</th><td><strong>37.0%</strong></td><td><strong>41.0%</strong></td><td><strong>49.0%</strong></td><td><strong>42.3%</strong></td></tr>
+                  <tr><th scope="row">Cosmos3-Nano</th><td>13.0%</td><td>29.0%</td><td>5.0%</td><td>15.7%</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <a class="table-source" href="https://arxiv.org/html/2611.36916v1#A4.T10" target="_blank" rel="noopener" aria-label="Open Table 10 in the paper"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>Paper, Table 10</a>
+          </details>
+          <details class="result-detail planning-example">
+            <summary>Bottle-adjustment rollout <svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></summary>
+            <figure>
+              <img src="assets/images/bottle-rollout.webp" width="1540" height="560" loading="lazy" alt="Two sequences from the WorldArena bottle task. The bottle remains horizontal with Cosmos3-Nano features. Using CoDance features, the gripper lifts it upright.">
+              <figcaption>Four successive frames from each controller show how the grasp develops. Both controllers receive the instruction to lift the bottle upright.</figcaption>
+            </figure>
+          </details>
+        </section>
+      </div>
+    </section>
+
+    <section class="content-section citation-section" id="citation" aria-labelledby="citation-title">
+      <div class="shell reading-shell citation-layout">
+        <div><h2 id="citation-title">Citation</h2><p class="citation-note"><a href="https://arxiv.org/abs/2611.36916">arXiv:2611.36916</a> · 2026</p></div>
+        <div class="citation-card">
+          <div class="code-bar"><span><svg class="icon"><use href="#i-code"/></svg>BibTeX</span><button class="copy-button js-controls" id="copy-citation" type="button" hidden><svg class="icon"><use href="#i-copy"/></svg><span aria-live="polite">Copy</span></button></div>
+          <pre><code id="bibtex">@misc{hu2026codance,
+  title         = {Aligning Physical Reasoning and Video Generation via Coupled Reinforcement Learning},
+  author        = {Yanzhe Hu and Xiang Li and Yuzheng Zhang and Qiuyue Li and Zhijie Deng},
+  year          = {2026},
+  eprint        = {2611.36916},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2611.36916}
+}</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="shell">
+    <a class="brand" href="#top" aria-label="CoDance home"><img src="assets/images/codance-mark.png" width="36" height="22" alt=""><span class="wordmark">CoDance</span></a>
+    <div class="footer-links"><a href="mailto:zhijied@sjtu.edu.cn">Contact the authors</a><span>Design inspired by <a href="https://christianinterno.com/GeoPhys/" target="_blank" rel="noopener">GeoPhys</a></span></div>
+  </div></footer>
+
+  <dialog class="clip-dialog" id="clip-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-top"><span id="dialog-dataset"></span><div class="dialog-navigation">
+      <button class="icon-button" id="dialog-prev" type="button" aria-label="Previous video"><svg class="icon"><use href="#i-prev"/></svg></button>
+      <button class="icon-button" id="dialog-next" type="button" aria-label="Next video"><svg class="icon"><use href="#i-next"/></svg></button>
+      <button class="icon-button" id="dialog-close" type="button" aria-label="Close video" autofocus><svg class="icon"><use href="#i-close"/></svg></button>
+    </div></div>
+    <video id="dialog-video" controls muted playsinline loop preload="none"></video>
+    <div class="dialog-caption"><h2 id="dialog-title"></h2><p id="dialog-prompt"></p></div>
+  </dialog>
+</body>
+</html>
